@@ -1,0 +1,305 @@
+/* --- VARIABLES --- */
+:root {
+    --bg-color: #f7f5f0; 
+    --text-color: #1a1a1a; 
+    --accent-color: #c1a68d; 
+    --white: #ffffff;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* --- RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+.section-padding { padding: 100px 0; }
+
+/* --- TYPOGRAPHIE --- */
+h1, h2, h3, .logo {
+    font-family: var(--font-heading);
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+/* --- HEADER --- */
+.site-header {
+    background-color: var(--bg-color);
+    padding: 30px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(26, 26, 26, 0.05);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-list a {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-list a:hover, .nav-list a.active {
+    color: var(--accent-color);
+}
+
+/* --- BOUTONS --- */
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--text-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+}
+
+.btn-secondary {
+    background-color: var(--accent-color);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-color);
+}
+
+.w-100 { width: 100%; }
+
+/* --- HERO SECTION --- */
+.hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-image-container {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 15%; 
+    z-index: -1;
+}
+
+.hero-bg {
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+.hero-content {
+    background-color: var(--bg-color);
+    padding: 60px;
+    max-width: 600px;
+    margin-left: 5%;
+}
+
+/* --- EXPERTISE (Grille) --- */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.expertise-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.expertise-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* --- SECTION CONTACT (Ex-Newsletter) --- */
+.contact-section {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.project-form input, .project-form select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(247, 245, 240, 0.3);
+    background: transparent;
+    color: var(--bg-color);
+    font-family: var(--font-body);
+}
+
+.project-form select {
+    cursor: pointer;
+}
+
+.project-form select option {
+    color: var(--text-color); /* Texte sombre quand le menu est ouvert */
+}
+
+.project-form input::placeholder {
+    color: rgba(247, 245, 240, 0.5);
+}
+
+.project-form input:focus, .project-form select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* --- PAGE INTERNE (L'Agence) --- */
+.page-header {
+    padding: 80px 0 40px;
+}
+
+.split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.split-text p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.split-image img {
+    height: 600px;
+    object-fit: cover;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+    padding: 60px 0 20px;
+    border-top: 1px solid rgba(26, 26, 26, 0.1);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-brand h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.footer-bottom {
+    font-size: 0.8rem;
+    color: rgba(26, 26, 26, 0.6);
+}
+
+/* --- ANIMATIONS (Liées au JS) --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .hero-image-container { left: 0; }
+    .hero-content { margin-left: 0; padding: 40px 20px; background: rgba(247, 245, 240, 0.9); }
+    .contact-inner, .split-layout { grid-template-columns: 1fr; }
+    .form-row { flex-direction: column; gap: 15px; }
+    .nav-list { gap: 15px; }
+}

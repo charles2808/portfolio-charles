@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles Avenel | Projet Glitch Art</title>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,600,700&f[]=switzer@400,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques pour cette page de présentation */
+        .project-details { max-width: 1000px; margin: 0 auto; }
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 60px 0; }
+        .img-box { text-align: center; }
+        .img-box img { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; }
+        .img-box span { font-family: var(--font-heading); color: var(--accent-1); text-transform: uppercase; letter-spacing: 2px; }
+        .tech-stack { margin: 40px 0; padding: 30px; background: rgba(255,255,255,0.03); border-radius: 10px; border-left: 4px solid var(--accent-2); }
+        .tech-stack h3 { margin-bottom: 15px; color: var(--accent-2); }
+        @media (max-width: 768px) { .comparison-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="navbar reveal">
+        <div class="logo">CA.</div>
+        <div class="burger hover-target">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="hover-target">Accueil</a></li>
+            <li><a href="portfolio.html" class="hover-target">Portfolio</a></li>
+            <li><a href="contact.html" class="hover-target">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-padding">
+        <section class="project-details reveal">
+            <h1 class="massive-title" style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 20px;">Générateur d'Art <span class="gradient-text">Cyberpunk</span></h1>
+            <p class="tagline">Script Python • Traitement d'image</p>
+            
+            <div class="tech-stack">
+                <h3>L'objectif du script</h3>
+                <p>Création d'un algorithme en <strong>Python</strong> utilisant la bibliothèque <strong>Pillow (PIL)</strong> pour déstructurer une image numérique. Le script automatise des effets d'aberration chromatique (séparation RGB), de Data Bending (déplacement aléatoire de blocs de pixels) et ajoute des scanlines de type CRT pour un rendu rétro-futuriste.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="img-box">
+                    <img src="input.jpg" alt="Image originale">
+                    <span>Avant (Original)</span>
+                </div>
+                <div class="img-box">
+                    <img src="output_glitch.jpg" alt="Image glitchée par Python">
+                    <span>Après (Généré par Python)</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-2">
+                <a href="#" class="btn-secondary" style="padding: 15px 30px; border: 1px solid var(--accent-2); color: var(--accent-2); border-radius: 30px; text-decoration: none; font-family: var(--font-heading); text-transform: uppercase;">Voir le code sur GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

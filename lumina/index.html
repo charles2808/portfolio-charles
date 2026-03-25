@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Architecture | Accueil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">LUMINA.</a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="agence.html">L'Agence</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop" alt="Intérieur minimaliste" class="hero-bg">
+            </div>
+            <div class="hero-content fade-in">
+                <h1>Façonner l'espace,<br>sublimer la lumière.</h1>
+                <p>Architecture d'intérieur et rénovation de prestige.</p>
+                <a href="agence.html" class="btn btn-primary">Découvrir notre vision</a>
+            </div>
+        </section>
+
+        <section class="expertise section-padding">
+            <div class="container">
+                <div class="section-title text-center fade-in">
+                    <span class="subtitle">Nos Domaines</span>
+                    <h2>L'Excellence du Détail</h2>
+                </div>
+                
+                <div class="grid-3">
+                    <article class="expertise-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop" alt="Architecture">
+                        <h3>Architecture</h3>
+                        <p>Nous concevons des espaces de vie intemporels, en harmonie avec leur environnement direct et les besoins de nos clients.</p>
+                    </article>
+                    <article class="expertise-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1932&auto=format&fit=crop" alt="Design d'intérieur">
+                        <h3>Design d'Intérieur</h3>
+                        <p>Une sélection minutieuse de matériaux nobles, de mobiliers sur-mesure et d'éclairages pour révéler l'âme de chaque pièce.</p>
+                    </article>
+                    <article class="expertise-card fade-in">
+                        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=2070&auto=format&fit=crop" alt="Rénovation">
+                        <h3>Rénovation</h3>
+                        <p>Restaurer l'ancien en lui insufflant une modernité discrète. Nous gérons vos projets de réhabilitation de A à Z.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section section-padding">
+            <div class="container contact-inner fade-in">
+                <div class="contact-text">
+                    <h2>Parlez-nous de votre projet</h2>
+                    <p>Que ce soit pour une rénovation complète ou la conception d'un nouvel espace, notre équipe est à votre écoute pour donner vie à vos envies.</p>
+                </div>
+                <div class="contact-form-container">
+                    <form action="traitement.php" method="POST" class="project-form">
+                        <div class="form-row">
+                            <input type="text" name="user_nom" placeholder="Votre Nom" required>
+                            <input type="email" name="user_email" placeholder="Votre adresse e-mail" required>
+                        </div>
+                        <select name="user_projet" required>
+                            <option value="" disabled selected>Nature de votre projet...</option>
+                            <option value="Rénovation totale">Rénovation totale</option>
+                            <option value="Architecture d'intérieur">Architecture d'intérieur</option>
+                            <option value="Construction neuve">Construction neuve</option>
+                            <option value="Autre">Autre demande</option>
+                        </select>
+                        <button type="submit" class="btn btn-secondary w-100">Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <h3>LUMINA.</h3>
+                <p>Paris • Lyon • Genève</p>
+            </div>
+            <div class="footer-contact">
+                <p>contact@lumina-architecture.fr</p>
+                <p>+33 1 23 45 67 89</p>
+            </div>
+        </div>
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 Lumina Architecture. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

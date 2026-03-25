@@ -1,0 +1,156 @@
+:root {
+    --primary-color: #5C2C16; 
+    --secondary-color: #C08A3E; 
+    --bg-color: #F8F1E7; 
+    --text-color: #333;
+    --font-title: 'Playfair Display', serif;
+    --font-text: 'Roboto', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Flexbox sur le body pour un footer fixe en bas */
+body {
+    font-family: var(--font-text);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    padding-top: 70px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+/* Le main prend toute la place disponible et pousse le footer en bas */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, .logo { font-family: var(--font-title); color: var(--primary-color); }
+
+/* Menu */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed; width: 100%; top: 0; z-index: 1000;
+}
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 50px; max-width: 1200px; margin: auto;
+}
+.logo { font-size: 1.8rem; font-weight: bold; }
+.nav-links { list-style: none; display: flex; gap: 25px; }
+.nav-links a { text-decoration: none; color: var(--text-color); font-weight: bold; transition: 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--secondary-color); }
+
+/* Menu Burger (caché par défaut) */
+.burger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+/* Hero */
+.hero {
+    height: 90vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; color: white;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?q=80&w=2070&auto=format&fit=crop') center/cover;
+}
+.hero-content h1 { color: white; font-size: 4rem; margin-bottom: 20px; }
+.hero-content p { font-size: 1.3rem; margin-bottom: 30px; }
+
+/* En-têtes des autres pages */
+.page-header {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 80px 20px;
+    text-align: center;
+}
+.page-header h1 { color: var(--secondary-color); font-size: 2.5rem; }
+
+/* Éléments génériques */
+.section { padding: 80px 20px; }
+.container { max-width: 1100px; margin: auto; width: 100%; }
+.text-center { text-align: center; }
+
+/* Correction du bloc "Le Laboratoire" */
+.bg-light { background-color: #EFE6D8; } /* Simplifié, sans flex */
+.text-block h2 { margin-bottom: 20px; } /* Espace sous le titre */
+.p-30 { padding: 40px; border-radius: 8px; } /* Plus d'air autour du texte */
+
+/* Boutons */
+.btn {
+    display: inline-block; padding: 12px 28px; background-color: var(--secondary-color);
+    color: #fff; text-decoration: none; font-weight: bold; border-radius: 5px; transition: 0.3s;
+    border: none; cursor: pointer; font-family: var(--font-title); font-size: 1.1rem;
+}
+.btn:hover { background-color: var(--primary-color); }
+.btn-full { width: 100%; margin-top: 15px; }
+
+/* Layouts (Grilles et Flex) */
+.split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+
+/* Cartes Produits */
+.card {
+    background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    position: relative;
+}
+.badge {
+    position: absolute; top: -10px; right: -10px; background: var(--secondary-color);
+    color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;
+}
+.price { font-weight: bold; color: var(--primary-color); margin-top: 15px; font-size: 1.2rem; }
+
+/* Formulaire */
+.form-container { max-width: 600px; margin: auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);}
+.form-group { margin-bottom: 20px; display: flex; flex-direction: column; }
+label { font-weight: bold; margin-bottom: 5px; color: var(--primary-color); }
+input, select, textarea { padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-family: var(--font-text); width: 100%; }
+
+/* Footer */
+footer { text-align: center; padding: 25px; background: #222; color: #888; width: 100%; }
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVE MOBILE)
+   ========================================= */
+@media screen and (max-width: 768px) {
+    /* Menu mobile */
+    nav { padding: 15px 20px; }
+    .burger { display: flex; }
+    
+    .nav-links {
+        position: absolute;
+        right: -100%;
+        top: 60px; /* Hauteur du header */
+        background-color: #fff;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+        transition: right 0.4s ease;
+    }
+    .nav-links li { margin: 15px 0; }
+    .nav-active { right: 0; }
+    
+    /* Animation du burger */
+    .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+    .toggle .line2 { opacity: 0; }
+    .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+    /* Ajustements du texte et des colonnes */
+    .hero-content h1 { font-size: 2.5rem; }
+    .split-layout { grid-template-columns: 1fr; } /* Empile les colonnes "Laboratoire" et "Alchimiste" */
+    .section { padding: 50px 20px; }
+    .page-header { padding: 50px 20px; }
+}
